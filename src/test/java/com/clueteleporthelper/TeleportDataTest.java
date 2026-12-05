@@ -81,4 +81,21 @@ public class TeleportDataTest {
             assertFalse(tp.getName().contains("→"));
         }
     }
+
+    @Test
+    public void diaryCapeTeleports() {
+        int count = 0;
+        for (TeleportData tp : TeleportData.values()) {
+            if (tp.name().startsWith("DIARY_CAPE_")) {
+                count++;
+                assertEquals("Diary Cape", tp.getMethodLabel());
+                assertEquals(TeleportData.Method.ITEM, tp.getMethod());
+                assertTrue(tp.getItemIds().contains(ItemID.ACHIEVEMENT_DIARY_CAPE));
+                assertTrue(tp.getItemIds().contains(ItemID.ACHIEVEMENT_DIARY_CAPE_T));
+                assertFalse(tp + " is not in the Wilderness", tp.isWilderness());
+            }
+        }
+        assertEquals(13, count);
+        assertEquals("Twiggy O'Korn, Draynor Village", TeleportData.DIARY_CAPE_TWIGGY.getDestination());
+    }
 }
